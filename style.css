@@ -1,0 +1,994 @@
+/* HUNG VY PROXY - giao dien responsive */
+
+:root {
+  --bg: #071426;
+  --bg-deep: #050d19;
+  --surface: #0d2037;
+  --surface-2: #102944;
+  --blue: #159fe8;
+  --cyan: #42d5ff;
+  --text: #dce8f5;
+  --muted: #9eb1c7;
+  --line: rgba(105, 183, 239, .18);
+  --max: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 76px;
+  padding: 12px max(5%, calc((100% - var(--max))/2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(5, 15, 29, .94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  white-space: nowrap;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -.8px;
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.main-nav a,
+.footer-links a {
+  color: #c3d2e3;
+  font-size: 13px;
+  transition: color .2s;
+}
+
+.main-nav a:hover,
+.footer-links a:hover {
+  color: var(--cyan);
+}
+
+.nav-cta {
+  padding: 10px 16px;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.nav-cta:hover {
+  background: var(--blue);
+}
+
+.nav-cta span {
+  color: var(--cyan);
+  margin-left: 5px;
+}
+
+/* TRANG CHỦ */
+
+.hero {
+  max-width: 1500px;
+  margin: auto;
+  min-height: 620px;
+  padding: 85px max(5%, calc((100% - var(--max))/2));
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+  background:
+    radial-gradient(
+      ellipse at 80% 40%,
+      rgba(13, 125, 206, .2),
+      transparent 42%
+    ),
+    linear-gradient(120deg, #071426, #0b2038);
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #35dfa4;
+  box-shadow: 0 0 12px #35dfa4;
+}
+
+.hero h1 {
+  font-size: clamp(39px, 5vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 23px;
+  color: #fff;
+}
+
+.hero h1 span,
+.about-copy h2 span,
+.section-heading h2 span,
+.contact-panel h2 span {
+  color: var(--cyan);
+}
+
+.hero-description {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 29px;
+}
+
+/* BUTTON */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 21px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  transition:
+    transform .2s,
+    box-shadow .2s,
+    background .2s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button-primary {
+  background: linear-gradient(100deg, #087fce, #13bce8);
+  color: white;
+  box-shadow: 0 8px 24px rgba(12, 151, 221, .2);
+}
+
+.button-primary:hover {
+  box-shadow: 0 12px 30px rgba(12, 151, 221, .35);
+}
+
+.button-ghost {
+  border: 1px solid #46627f;
+  color: #e7f1fb;
+}
+
+.button-ghost:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* THONG TIN TRANG CHU */
+
+.hero-highlights {
+  display: flex;
+  gap: 35px;
+  margin-top: 48px;
+  padding-top: 23px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-highlights div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-highlights strong {
+  color: var(--cyan);
+  font-size: 21px;
+}
+
+.hero-highlights span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ANH TRANG CHU */
+
+.hero-art {
+  position: relative;
+}
+
+.hero-art > img {
+  height: 390px;
+  border-radius: 16px;
+  border: 1px solid rgba(79, 189, 255, .35);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, .3);
+}
+
+.hero-badge {
+  position: absolute;
+  left: -25px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(7, 23, 41, .96);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.badge-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--cyan);
+  background: rgba(21,159,232,.15);
+  border-radius: 8px;
+  font-size: 24px;
+}
+
+.hero-badge b,
+.hero-badge small {
+  display: block;
+}
+
+.hero-badge b {
+  font-size: 12px;
+}
+
+.hero-badge small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.art-orbit {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgba(66,213,255,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 110px;
+  height: 110px;
+  right: -28px;
+  top: -28px;
+}
+
+.orbit-two {
+  width: 55px;
+  height: 55px;
+  right: -10px;
+  top: 0;
+}
+
+/* THANH THONG TIN */
+
+.trust-strip {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 21px 5%;
+  background: #0c1e33;
+  border-block: 1px solid var(--line);
+}
+
+.trust-strip span {
+  color: #a9bfd5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* CAC SECTION */
+
+.section {
+  padding: 95px max(5%, calc((100% - var(--max))/2));
+}
+
+/* GIOI THIEU */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  background: #09182a;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-visual img {
+  height: 420px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+}
+
+.about-note {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 18px;
+  background: rgba(5, 17, 31, .9);
+  border-left: 3px solid var(--cyan);
+}
+
+.about-note b {
+  color: var(--cyan);
+  font-size: 14px;
+}
+
+.about-note span {
+  color: #d0deec;
+  font-size: 11px;
+}
+
+.about-copy h2 {
+  color: white;
+  font-size: clamp(30px, 3.5vw, 43px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.about-copy > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.check-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  list-style: none;
+  margin: 24px 0;
+}
+
+.check-list li {
+  color: #d6e5f3;
+  font-size: 12px;
+}
+
+.check-list li::before {
+  content: "✓";
+  color: var(--cyan);
+  margin-right: 8px;
+  font-weight: 800;
+}
+
+.text-link {
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.text-link span {
+  margin-left: 8px;
+}
+
+/* DICH VU */
+
+.section-dark {
+  background: #071321;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  color: white;
+  font-size: clamp(29px, 3.5vw, 40px);
+  line-height: 1.2;
+  margin-bottom: 13px;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.service-card {
+  overflow: hidden;
+  background: #0e2137;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition:
+    transform .25s,
+    border-color .25s,
+    box-shadow .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(66,213,255,.65);
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+.service-image {
+  height: 205px;
+  position: relative;
+  overflow: hidden;
+  background: #132b45;
+}
+
+.service-image img {
+  height: 100%;
+  transition: transform .4s;
+}
+
+.service-card:hover .service-image img {
+  transform: scale(1.05);
+}
+
+.service-image > span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.service-body {
+  padding: 24px;
+}
+
+.service-category {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.service-body h3 {
+  color: white;
+  font-size: 20px;
+  margin: 8px 0 11px;
+}
+
+.service-body > p:not(.service-category) {
+  min-height: 82px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.service-body a {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.service-body a span {
+  margin-left: 5px;
+}
+
+.image-hint {
+  color: #8197ae;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 22px;
+}
+
+/* LOI ICH */
+
+.benefits {
+  background: #0a1b2e;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.benefit-card {
+  padding: 25px 22px;
+  background: #10263e;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: .25s;
+}
+
+.benefit-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-4px);
+}
+
+.benefit-number {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 19px;
+  color: var(--cyan);
+  background: rgba(21,159,232,.13);
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.benefit-card h3 {
+  color: white;
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.benefit-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* BANG GIA */
+
+.price-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.price-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background: #0e2137;
+}
+
+.price-table th {
+  padding: 17px 16px;
+  color: white;
+  background: #116eaa;
+  text-align: left;
+  font-size: 12px;
+}
+
+.price-table td {
+  padding: 18px 16px;
+  color: #c6d5e5;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.price-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.price-table tbody tr:hover {
+  background: #142d48;
+}
+
+.price-table .price {
+  color: var(--cyan);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.table-button {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  color: white;
+  white-space: nowrap;
+}
+
+.table-button:hover {
+  background: var(--blue);
+}
+
+.price-note {
+  margin-top: 15px;
+  color: #8fa5bc;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* QUY TRINH */
+
+.steps {
+  background: #0a1b2e;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.steps-grid article {
+  padding: 23px;
+  background: #10263e;
+  border-left: 2px solid var(--blue);
+  border-radius: 0 9px 9px 0;
+}
+
+.steps-grid article > b {
+  color: var(--cyan);
+  font-size: 29px;
+}
+
+.steps-grid h3 {
+  color: white;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.steps-grid p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* LIEN HE */
+
+.contact-section {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(12,129,203,.18),
+      transparent 60%
+    ),
+    #071426;
+}
+
+.contact-panel {
+  max-width: 800px;
+  margin: auto;
+  padding: 55px 25px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(14, 36, 59, .72);
+}
+
+.contact-panel h2 {
+  color: white;
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 13px;
+}
+
+.contact-panel > p:not(.eyebrow) {
+  max-width: 580px;
+  margin: 0 auto 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-panel small {
+  display: block;
+  margin-top: 15px;
+  color: #8096ad;
+  font-size: 10px;
+}
+
+/* CHAN TRANG */
+
+.site-footer {
+  padding: 42px max(5%, calc((100% - var(--max))/2)) 18px;
+  background: var(--bg-deep);
+}
+
+.footer-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+  padding-bottom: 30px;
+}
+
+.footer-main p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.copyright {
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: #758ba3;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* RESPONSIVE - MAY TINH BANG */
+
+@media (max-width: 950px) {
+
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 15px 4%;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+  }
+
+  .hero {
+    padding: 70px 5%;
+    gap: 35px;
+  }
+
+  .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* RESPONSIVE - DIEN THOAI */
+
+@media (max-width: 700px) {
+
+  .hero,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  .hero-art {
+    margin: 10px 0 0;
+  }
+
+  .hero-art > img {
+    height: 280px;
+  }
+
+  .hero-badge {
+    left: 10px;
+  }
+
+  .about {
+    gap: 35px;
+  }
+
+  .about-visual img {
+    height: 300px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-image {
+    height: 230px;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding: 70px 5%;
+  }
+
+}
+
+/* GIAO DIEN NGANG TOAN MAN HINH */
+
+.hero {
+    max-width: 100%;
+    width: 100%;
+    min-height: 650px;
+    grid-template-columns: 1fr 1fr;
+    padding: 80px 7%;
+    gap: 60px;
+}
+
+.hero-art > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Phan gioi thieu */
+
+.about {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    padding: 90px 8%;
+}
+
+.about-visual img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Cac phan noi dung */
+
+.section {
+    width: 100%;
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+.service-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.service-image {
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dien thoai */
+
+@media (max-width: 700px) {
+    .hero,
+    .about {
+        grid-template-columns: 1fr;
+        padding: 50px 5%;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* GIAO DIEN NGANG TOAN MAN HINH */
+
+.hero {
+    max-width: 100%;
+    width: 100%;
+    min-height: 650px;
+    grid-template-columns: 1fr 1fr;
+    padding: 80px 7%;
+    gap: 60px;
+}
+
+.hero-art > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Phan gioi thieu */
+
+.about {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    padding: 90px 8%;
+}
+
+.about-visual img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Cac phan noi dung */
+
+.section {
+    width: 100%;
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+.service-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.service-image {
+    aspect-ratio: 16 / 9;
+    height: auto;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dien thoai */
+
+@media (max-width: 700px) {
+    .hero,
+    .about {
+        grid-template-columns: 1fr;
+        padding: 50px 5%;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+}
